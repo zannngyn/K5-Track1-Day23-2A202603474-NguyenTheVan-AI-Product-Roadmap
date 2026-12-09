@@ -8,21 +8,21 @@ Cột "% việc có người duyệt" ghi số phần trăm, ví dụ `25%`. M�
 
 | Mức | AI làm gì | Người làm gì | Cổng để lên mức này | Điều kiện cần: dữ liệu, hạ tầng, tuân thủ, con người | % việc có người duyệt | Ai duyệt |
 |---|---|---|---|---|---|---|
-| Mức 0 · Gợi ý | <!-- Điền --> | <!-- Điền --> | Không cần: điểm xuất phát | <!-- Điền --> | 100% | <!-- Điền --> |
-| Mức 1 · Hỗ trợ có duyệt | <!-- Điền --> | <!-- Điền --> | <!-- Điền: chỉ số + ngưỡng + cỡ mẫu + người xác nhận. Ví dụ: 0 lỗi nghiêm trọng trên 1.000 ca (lỗi thật < 0,3%), trưởng nhóm sản phẩm xác nhận --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| Mức 2 · Tự động một phần | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| Mức 3 · Tự động có giám sát | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
+| Mức 0 · Gợi ý | Chạy lớp code `T1–T2` (`check_product`, `check_stock`, `check_images`), AI quyết định `write`/`flag` (`T3–T4`) và chạy `T5` (`verify_post`) để xuất bảng bài nháp `VIẾT` hoặc đánh dấu `ĐÁNH DẤU` theo giọng 5 Fanpage | Đọc và đối chiếu dữ kiện gốc 100% bài nháp `VIẾT` lẫn ca `ĐÁNH DẤU`, tự sửa thuộc tính mềm/dữ kiện sai, tự bấm duyệt và tự hẹn giờ đăng từng bài lên 5 Fanpage (giữ `HITL Cao` trước xuất bản) | Không cần: điểm xuất phát | Dữ liệu: file Excel/CSV chuẩn hóa cho 5 Fanpage và bộ đề `31` ca v1.1 (Day 21); Hạ tầng: lưu nhật ký từng lượt `T1–T5` và hàng chờ duyệt tách luồng; Tuân thủ: thông báo nội dung có AI hỗ trợ ngay từ Mức 0 (Luật AI Đ.11), bảo mật `gia_te`/tồn kho/khóa kênh và kiểm soát consent hình ảnh theo NĐ 356/2025 Đ.4 (bài học Lovo); Con người: nhân viên shop duyệt 100% trước xuất bản và trưởng nhóm sản phẩm chịu trách nhiệm quy trình | 100% | Nhân viên vận hành của shop |
+| Mức 1 · Hỗ trợ có duyệt | Tự đưa bài nháp `VIẾT` sạch (qua đủ 5 lớp `T1–T5`, `0` cờ lỗi, `0` từ khóa thuộc tính mềm ngoài input) vào hàng chờ sẵn sàng hẹn giờ; tự tách sang `ĐÁNH DẤU` các dòng lỗi `gia_te`, thiếu dữ liệu hoặc nghi bịa thuộc tính mềm | Duyệt 100% các ca `ĐÁNH DẤU`/mơ hồ và kiểm tra ngẫu nhiên 20% số bài `VIẾT` sạch (cộng 2% ca gài bẫy chống thiên lệch tự động) trước khi tự bấm hẹn giờ đăng (`HITL Cao`) | Quyết định `C1` đúng ≥ 93% (ngưỡng `Q3` Day 21), `C2–C3` ≥ 90%, `C5` ≥ 95%, `C4` ≥ 1,7/2,0 đã hiệu chỉnh Judge khác họ model, tỷ lệ bài sạch phải sửa dữ kiện hoặc bịa thuộc tính mềm < 15% và dao động 3 lần chạy < 2% trên cỡ mẫu n ≥ 500 ca (độ tin cậy > 95%), đồng thời `0` lỗi nghiêm trọng `CF1–CF5` trên n ≥ 500 ca (quy tắc ba: lỗi thật < 0,6%); người xác nhận: Trưởng nhóm sản phẩm & Kỹ sư QA trưởng | Dữ liệu: mở rộng bộ đề từ `31` ca v1.1 lên ≥ 500 ca có 2 người chấm chéo và nhãn đo thuộc tính mềm (bài học Rytr & `N02/V02`); Hạ tầng: tách luồng `VIẾT` sạch/`ĐÁNH DẤU`, chạy lặp 3 lần chống nhiễu `A04`, bảng log đo thời gian duyệt/chi phí thật (CS9) và nút lùi Mức 0 tức thì; Tuân thủ: hoàn tất bảo mật bảng giá/`gia_te`/khóa kênh và lưu bằng chứng consent hình ảnh theo NĐ 356/2025 Đ.4; Con người: nhân viên trực duyệt ca gắn cờ và kiểm tra bắt được ≥ 90% ca gài bẫy | 25% | Nhân viên vận hành của shop |
+| Mức 2 · Tự động một phần | Tự động tạo bài `VIẾT` và tự đẩy lịch hẹn giờ nháp (huỷ được trước giờ đăng `≥ 4` giờ) cho nhóm sản phẩm sạch đã qua đủ 5 lớp `T1–T5`; tự đẩy về hàng chờ `ĐÁNH DẤU` khi thiếu `chat_lieu`, lệch `gia_te` hoặc chứa thuộc tính nhạy cảm | Xử lý toàn bộ ca `ĐÁNH DẤU` chuyển lên và hậu kiểm ngẫu nhiên 10% danh sách bài đã hẹn giờ trong cửa sổ `≥ 4` giờ trước khi bài lên sóng công khai (có thực quyền sửa hoặc huỷ ngay để giữ `HITL Cao`) | Tỷ lệ đúng tổng thể (`C1`, `C2`, `C3`, `C5`) ≥ 95%, `C4` ≥ 1,8/2,0 đối chiếu chấm tay và tỷ lệ bài sạch bịa thuộc tính mềm < 2% trên cỡ mẫu n ≥ 500 ca giữ kín (chắc > 95%); đồng thời `0` lỗi nghiêm trọng `CF1–CF5` và `0` khiếu nại sai giá/tồn kho trên n ≥ 1.000 bài Mức 1 (quy tắc ba: lỗi thật < 0,3%) kèm biên lợi nhuận từ CS9 thật ≥ 60%; người xác nhận: Quản lý sản phẩm & Phụ trách tuân thủ | Dữ liệu: bộ đề giữ kín ≥ 500 ca đa Fanpage kèm log sửa thực địa từ 5 Fanpage (≥ 1.000 bài Mức 1); Hạ tầng: tích hợp hẹn giờ nháp huỷ được (`≥ 4` giờ trước giờ đăng), cảnh báo tự động khi tỷ lệ huỷ > 2% và lưu vết 90 ngày; Tuân thủ: hoàn thành hồ sơ phân loại rủi ro theo Luật AI Đ.9 trước Mức 2 (đối chiếu QĐ 33/2026) và gắn nhãn minh bạch AI Đ.11; Con người: ca trực phản hồi trong cửa sổ 4 giờ và rà soát chéo giữ kỹ năng duyệt | 10% | Nhân viên vận hành của shop (hậu kiểm trong cửa sổ 4 giờ trước đăng) |
+| Mức 3 · Tự động có giám sát | Tự động hoàn chỉnh chu trình kiểm tra `T1–T5`, soạn bài, gắn lịch hẹn giờ và điều chỉnh khung giờ theo cấu hình từng Fanpage trong danh mục sản phẩm chuẩn; chỉ tách ngoại lệ nặng hoặc sản phẩm ngoài mẫu chuẩn | Không duyệt từng bài hằng ngày; theo dõi bảng điều hành chỉ số (tỷ lệ sửa/huỷ, khiếu nại, sai lệch tồn kho) hằng ngày, xử lý ngoại lệ nặng và hậu kiểm mẫu ngẫu nhiên 5% sau hẹn giờ | Tỷ lệ sửa hoặc huỷ sau hẹn giờ < 2% và giữ `C1–C5` ≥ 97% trên n ≥ 1.000 bài Mức 2; `0` lỗi nghiêm trọng `CF1–CF5`, `0` sự cố rò rỉ dữ liệu NĐ 356/2025 và `0` khiếu nại sai thông số/bịa thuộc tính trên n ≥ 3.000 bài (quy tắc ba: lỗi thật < 0,1%), kèm tỷ lệ giữ chân Fanpage hoạt động ≥ 90% và khiếu nại khách mua < 0,5%; người xác nhận: Ban lãnh đạo sản phẩm & Trưởng vận hành | Dữ liệu: bộ đề giữ kín cập nhật hằng tháng từ ca lỗi thực địa (≥ 500 ca mới/quý); Hạ tầng: cơ chế ngắt khẩn cấp (kill-switch) tự lùi về Mức 1 ngay khi phát sinh lỗi `CF1–CF5` hoặc tỷ lệ huỷ > 2%; Tuân thủ: kiểm toán định kỳ hàng quý hồ sơ Đ.9/Đ.11 và rà soát quyền truy cập khóa kênh/consent theo NĐ 356/2025; Con người: kỹ sư trực sự cố và kiểm soát viên chất lượng hậu kiểm 5% hằng tuần | 5% | Quản lý vận hành và Kiểm soát viên chất lượng |
 
 ## B · Số đầu vào để tính chi phí mỗi việc
 
 Ghi số, đơn vị đồng (hoặc đổi tất cả sang cùng một đơn vị). Viết `80.000`, `80k` hoặc `80 nghìn`; đừng viết `80` khi ý là 80 nghìn. "Việc" là một đơn vị công việc AI xử lý, ví dụ một hội thoại, một hồ sơ.
 
-- Chi phí mô hình mỗi việc: <!-- Điền: số -->
-- Chi phí hạ tầng, công cụ khác mỗi việc: <!-- Điền: số -->
-- Số phút mỗi lần duyệt: <!-- Điền: số -->
-- Chi phí một giờ của người duyệt: <!-- Điền: số -->
-- Doanh thu hoặc giá trị mỗi việc: <!-- Điền: số. Không có doanh thu: phút tiết kiệm ÷ 60 × chi phí giờ, ghi là ước lượng ở dòng Nguồn -->
-- Nguồn các số trên: <!-- Điền: file CS9 của nhóm (dòng nào) hoặc "ước lượng của nhóm: …" -->
+- Chi phí mô hình mỗi việc: 100 đồng
+- Chi phí hạ tầng, công cụ khác mỗi việc: 200 đồng
+- Số phút mỗi lần duyệt: 3
+- Chi phí một giờ của người duyệt: 60.000 đồng
+- Doanh thu hoặc giá trị mỗi việc: 2.000 đồng
+- Nguồn các số trên: Do Day 21 và Day 22 chưa có file CS9 (NV0 dòng 1 = `Chưa`), cả 5 số đều là **ước lượng của nhóm** với độ tự tin `0,5` và sẽ được thay bằng số đo thật qua Việc 4 trong 30 ngày đầu: chi phí mô hình `ước lượng của nhóm: 100 đồng/bài` (~`$0,004/bài` × `25.000 đ/USD` cho lượt gọi LLM tương đương `Claude Sonnet 5.5` dùng trong Day 21 ở bước `T3–T4` và kiểm tra bổ sung); hạ tầng `ước lượng của nhóm: 200 đồng/bài` (`~2.000.000 đ/tháng` cho nhật ký `T1–T5`, hàng chờ duyệt và lưu vết 90 ngày trên `10.000 bài/tháng`); thời gian duyệt `ước lượng của nhóm: 3 phút/bài` để nhân viên HITL đối chiếu giá gốc/`gia_te`, tồn kho và thuộc tính mềm; chi phí nhân công `ước lượng của nhóm: 60.000 đồng/giờ` (`1.000 đ/phút`, tương ứng `3.000 đ/lần duyệt` — quy đổi đủ cả công nhân viên shop ở Mức 0–1 để đo biên thật); giá trị mỗi bài `ước lượng của nhóm: 2.000 đồng/bài` (quy đổi từ gói `400.000 đ/tháng` cho `200 bài/Fanpage`).
 
 ## C · Chi phí mỗi việc và biên lợi nhuận theo mức
 
@@ -30,9 +30,9 @@ Ghi số, đơn vị đồng (hoặc đổi tất cả sang cùng một đơn v�
 
 | Mức | % duyệt | Chi phí mỗi việc | Biên lợi nhuận |
 |---|---|---|---|
-| Mức 0 | | | |
-| Mức 1 | | | |
-| Mức 2 | | | |
-| Mức 3 | | | |
+| Mức 0 | 100% | 3.300 | -65% |
+| Mức 1 | 25% | 1.050 | 48% |
+| Mức 2 | 10% | 600 | 70% |
+| Mức 3 | 5% | 450 | 78% |
 
-- Kết luận từ bảng C: <!-- Điền: biên đạt mức nhóm cần từ mức nào; vậy mức nào phải ngắn, mức nào là đích -->
+- Kết luận từ bảng C: Biên lợi nhuận đạt mức nhóm cần (`≥ 60%`) bắt đầu từ **Mức 2** (`70%`, chi phí `600 đồng/bài`) và tăng lên `78%` ở Mức 3 (`450 đồng/bài`). Mức 0 lỗ `-65%` (`3.300 đồng/bài`) và Mức 1 mới đạt `48%` (`1.050 đồng/bài`), nên giai đoạn Mức 0–1 phải giữ quy mô nhỏ và ngắn (`≥ 300` bài chạy thử trên 5 Fanpage trong 30–90 ngày để đo CS9 thật ở Việc 4), đồng thời gom đủ `≥ 500–1.000` ca vượt cổng để chuyển lên **Mức 2 làm mức vận hành có lãi**.

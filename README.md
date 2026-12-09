@@ -102,13 +102,13 @@ Giờ tính từ lúc bắt đầu thực hành; trên lịch của slide (trang
 
 ## 1. Thông tin người nộp
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Lớp: <!-- Điền -->
-- Nhóm: <!-- Điền: tên hoặc số nhóm -->
-- Thành viên nhóm: <!-- Điền: chỉ họ tên, cách nhau bằng dấu ;. Làm một mình thì ghi tên mình -->
-- Repo làm chung của nhóm: <!-- Điền: link repo nhóm commit cuối buổi, hoặc ghi "làm một mình" -->
-- Sản phẩm AI của nhóm: <!-- Điền: một câu, sản phẩm làm gì, cho ai -->
+- Họ và tên: Nguyễn Thế Văn
+- Mã học viên: 2A202603474
+- Lớp: K5-Track1 (L3A)
+- Nhóm: làm một mình
+- Thành viên nhóm: Nguyễn Thế Văn
+- Repo làm chung của nhóm: (xây dựng tiếp trên baseline cá nhân [Day 21](https://github.com/zannngyn/K5-Track1-Day21-Evaluation-as-a-new-PRD) và [Day 22](https://github.com/zannngyn/K5-Track1-Day22-2A202603474-NguyenTheVan-AI-Ethics-Safety-Responsible-AI-Law))
+- Sản phẩm AI của nhóm: VPOST — Trợ lý AI đọc từng dòng sản phẩm Excel/CSV cho nhân viên vận hành 5 Fanpage thời trang nữ (`nang-tho`, `tu-tin`, `diu-may`, `pho-xinh`, `thanh-lich`), kết hợp kiểm tra code T1–T2/T5 với quyết định `VIẾT` hoặc `ĐÁNH DẤU` (T3–T4) để xuất bài nháp cho người duyệt trước khi hẹn giờ lên Fanpage (kế thừa baseline đánh giá ở [Day 21](https://github.com/zannngyn/K5-Track1-Day21-Evaluation-as-a-new-PRD) và phân tích rủi ro ở [Day 22](https://github.com/zannngyn/K5-Track1-Day22-2A202603474-NguyenTheVan-AI-Ethics-Safety-Responsible-AI-Law)).
 
 | Nhiệm vụ | File |
 |---|---|
